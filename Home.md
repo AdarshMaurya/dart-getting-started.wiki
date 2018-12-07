@@ -3,8 +3,7 @@ Welcome to the `dart`-getting-started wiki!
 
 Dart is an open-source, scalable programming language, with robust libraries and runtimes, for building web, server, and mobile apps. This project enables you to get started with the `dart` programming.
 
-Dart Programming - Overview
-===========================
+## Dart Programming - Overview
 
 Dart is an object-oriented language with C-style syntax which can optionally trans compile into JavaScript. It supports a varied range of programming aids like interfaces, classes, collections, generics, and optional typing.
 
@@ -27,7 +26,7 @@ Concurrency | Yes, with isolates | Yes, with HTML5 web workers
 This tutorial provides a basic level understanding of the Dart programming language.
 
 ## Dart Programming - Environment
-==============================
+
 
 This chapter discusses setting up the execution environment for Dart on the Windows platform.
 
@@ -140,7 +139,7 @@ dart2js - - out = <output_file>.js  <`dart`_script>.dart
 This command produces a file that contains the JavaScript equivalent of your Dart code. A complete tutorial on using this utility can be found on the official Dart website.
 
 ## Dart Programming - Syntax
-=========================
+
 
 Syntax defines a set of rules for writing programs. Every language specification defines its own syntax. A Dart program is composed of −
 
@@ -492,8 +491,8 @@ The code should produce the following `output` −
 
 Hello World
 
-Dart Programming - Data Types
-=============================
+## Dart Programming - Data Types
+
 
 One of the most fundamental characteristics of a programming language is the set of data types it supports. These are the type of values that can be represented and manipulated in a programming language.
 
@@ -538,7 +537,7 @@ The data types list and map are used to represent a collection of objects. A `Li
 Dart is an optionally typed language. If the type of a variable is not explicitly specified, the variable’s type is `dynamic`. The `dynamic` keyword can also be used as a type annotation explicitly.
 
 ## Dart Programming - Variables
-============================
+
 
 A variable is “a named space in the memory” that stores values. In other words, it acts a container for values in a program. Variable names are called identifiers. Following are the naming rules for an identifier −
 
@@ -682,7 +681,7 @@ NoSuchMethodError: cannot assign to final variable 'v2='
 #3    _RawReceivePortImpl._handleMessage (`dart:isolate-patch/isolate_patch.dart:148)
 ```
 ## Dart Programming - Operators
-============================
+
 
 An expression is a special kind of statement that evaluates to a value. Every expression is composed of −
 
@@ -890,7 +889,7 @@ It will produce the following output −
 12
 
 ## Dart Programming - Loops
-========================
+
 
 At times, certain instructions require repeated execution. Loops are an ideal way to do the same. A loop represents a set of instructions that must be repeated. In a loop’s context, a repetition is termed as an `iteration`.
 
@@ -1020,7 +1019,7 @@ Innerloop: 1
 Innerloop: 2 
 ```
 ## Dart Programming - Decision Making
-==================================
+
 
 A conditional/decision-making construct evaluates a condition before the instructions are executed.
 
@@ -1039,7 +1038,7 @@ Conditional constructs in Dart are classified in the following table.
 4 The switch statement evaluates an expression, matches the expression’s value to a case clause and executes the statements associated with that case.
 
 ## Dart Programming - Numbers
-==========================
+
 
 Dart numbers can be classified as −
 
@@ -1201,7 +1200,7 @@ Returns the string equivalent representation of the number.
 Returns an integer after discarding any fractional digits.
 
 ## Dart Programming - String
-=========================
+
 
 The String data type represents a sequence of characters. A Dart string is a sequence of UTF 16 code units.
 
@@ -1364,7 +1363,7 @@ Returns a string representation of this object.
 Returns the 16-bit UTF-16 code unit at the given index.
 
 ## Dart Programming - Boolean
-==========================
+
 
 Dart provides an inbuilt support for the Boolean data type. The Boolean data type in DART supports only two values – true and false. The keyword bool is used to represent a Boolean literal in DART.
 
@@ -1438,7 +1437,7 @@ Empty String
 `Note` − The `WebStorm` IDE runs in checked mode, by default.
 
 ## Dart Programming - Lists
-========================
+
 
 A very commonly used collection in programming is an `array`. Dart represents arrays in the form of `List` objects. A `List` is simply an ordered group of objects. The ``dart:core` library provides the List class that enables creation and manipulation of lists.
 
@@ -1582,7 +1581,7 @@ Returns an iterable object containing the lists values in the reverse order.
 Checks if the list has only one element and returns it.
 
 ## Dart Programming - Lists (Basic Operations)
-===========================================
+
 
 In this chapter, we will discuss how to carry out some basic operations on Lists, such as −
 
@@ -1605,8 +1604,8 @@ Lists in Dart can be updated by −
 
 The following functions supported by the List class in the `dart:core library can be used to remove the item(s) in a List.
 
-Dart Programming - Map
-======================
+## Dart Programming - Map
+
 
 The Map object is a simple key/value pair. Keys and values in a map may be of any type. A Map is a dynamic collection. In other words, Maps can grow and shrink at runtime.
 
@@ -1742,7 +1741,7 @@ Removes key and its associated value, if present, from the map.
 Applies f to each key-value pair of the map.
 
 ## Dart Programming - Symbol
-=========================
+
 
 Symbols in Dart are opaque, dynamic string name used in reflecting out metadata from a library. Simply put, symbols are a way to store the relationship between a human readable string and a string that is optimized to be used by computers.
 
@@ -1902,7 +1901,7 @@ foo_lib
 ```
 
 ## Dart Programming - Runes
-========================
+
 
 Strings are a sequence of characters. Dart represents strings as a sequence of Unicode UTF-16 code units. Unicode is a format that defines a unique numeric value for each letter, digit, and symbol.
 
@@ -2010,7 +2009,7 @@ main() {
 It will produce the following `output` −
 
 ## Dart Programming - Enumeration
-==============================
+
 
 An enumeration is used for defining named constant values. An enumerated type is declared using the `enum` keyword.
 
@@ -2066,7 +2065,7 @@ running: Status.running, 1
 running index: Status.running 
 ```
 ## Dart Programming - Functions
-============================
+
 
 Functions are the building blocks of readable, maintainable, and reusable code. A function is a set of statements to perform a specific task. Functions organize the program into logical blocks of code. Once defined, functions may be called to access code. This makes the code reusable. Moreover, functions make it easy to read and maintain the program’s code.
 
@@ -2155,7 +2154,7 @@ It should produce the following `output` −
 hello 123 
 ```
 ## Dart Programming - Interfaces
-=============================
+
 
 An `interface` defines the syntax that any entity must adhere to. Interfaces define a set of methods available on an object. Dart does not have a syntax for declaring interfaces. Class declarations are themselves interfaces in Dart.
 
@@ -2228,7 +2227,7 @@ The gross total: 1000
 Discount:50 
 ```
 ## Dart Programming - Classes
-==========================
+
 
 Dart is an object-oriented language. It supports object-oriented programming features like classes, interfaces, etc. A `class` in terms of OOP is a blueprint for creating objects. A `class` encapsulates data for the object. Dart gives built-in support for this concept called `class`.
 
@@ -2656,7 +2655,7 @@ value of a 13
 message variable from the parent class
 ```
 ## Dart Programming - Object
-=========================
+
 
 Object-Oriented Programming defines an object as “any entity that has a defined boundary.” An object has the following −
 
@@ -2741,8 +2740,8 @@ It should produce the following `output` −
 ```
 12
 ```
-### Dart Programming - Collection
-=============================
+## Dart Programming - Collection
+
 
 Dart, unlike other programming languages, doesn’t support arrays. Dart collections can be used to replicate data structures like an array. The `dart:core library and other classes enable Collection support in Dart scripts.
 
@@ -2796,7 +2795,7 @@ This program should produce the following `output` −
 300
 ```
 ## Dart Programming - Generics
-===========================
+
 
 Dart is an `optionally typed language`. Collections in Dart are heterogeneous by default. In other words, a single Dart collection can host values of various types. However, a Dart collection can be made to hold homogenous values. The concept of Generics can be used to achieve the same.
 
@@ -2938,7 +2937,7 @@ It should produce the following `output` −
 Map :{name: Tom, Id: E1001}
 
 ## Dart Programming - Packages
-===========================
+
 
 A package is a mechanism to encapsulate a group of programming units. Applications might at times need integration of some third-party libraries or plugins. Every language has a mechanism for managing external packages like Maven or Gradle for Java, Nuget for .NET, npm for Node.js, etc. The package manager for Dart is `pub`.
 
@@ -3053,7 +3052,7 @@ xml
 </bookshelf> 
 ```
 ## Dart Programming - Exceptions
-=============================
+
 
 An exception (or exceptional event) is a problem that arises during the execution of a program. When an Exception occurs the normal flow of the program is disrupted and the program/Application terminates abnormally.
 
@@ -3312,7 +3311,7 @@ Amount should be greater than zero
 Ending requested operation.... 
 ```
 ## Dart Programming - Debugging
-============================
+
 
 Every now and then, developers commit mistakes while coding. A mistake in a program is referred to as a bug. The process of finding and fixing bugs is called debugging and is a normal part of the development process. This section covers tools and techniques that can help you with debugging tasks.
 
@@ -3357,7 +3356,7 @@ After running in debug mode, the program gives the following `output` −
 125
 ```
 ## Dart Programming - Typedef
-==========================
+
 
 A `typedef`, or a function-type alias, helps to define pointers to executable code within memory. Simply put, a `typedef` can be used as a pointer that references a function.
 
@@ -3490,7 +3489,7 @@ Inside calculator
 Divide result is 1.0
 ```
 ## Dart Programming - Libraries
-============================
+
 
 A library in a programming language represents a collection of routines (set of programming instructions). Dart has a set of built-in libraries that are useful to store routines that are frequently used. A Dart library comprises of a set of classes, constants, functions, typedefs, properties, and exceptions.
 
@@ -3709,7 +3708,7 @@ Log method called in loggerlib msg:hello from loggerlib
 Log method called in webloggerlib msg:hello from webloggerlib 
 ```
 ## Dart Programming - Async
-========================
+
 
 An `asynchronous operation` executes in a thread, separate from the `main` application thread. When an application calls a method to perform an operation asynchronously, the application can continue executing while the asynchronous method performs its task.
 
@@ -3800,7 +3799,7 @@ Dart is a single-threaded programming language. If any code blocks the thread of
 Asynchronous operations let your program run without getting blocked. Dart uses `Future objects` to represent asynchronous operations.
 
 ## Dart Programming - Concurrency
-==============================
+
 
 `Concurrency` is the execution of several instruction sequences at the same time. It involves performing more than one task simultaneously.
 
@@ -3865,7 +3864,7 @@ From the outputs, we can conclude that the Dart code can spawn a new `isolate` f
 Doing complex computational work asynchronously is important to ensure responsiveness of applications. `Dart Future` is a mechanism for retrieving the value of an asynchronous task after it has completed, while `Dart Isolates` are a tool for abstracting parallelism and implementing it on a practical high-level basis.
 
 ## Dart Programming - Unit Testing
-===============================
+
 
 Unit Testing involves testing every individual unit of an application. It helps the developer to test small functionalities without running the entire complex application.
 
@@ -4034,7 +4033,7 @@ void main() {
 00:00 +2: All tests passed
 ```
 ## Dart Programming - HTML DOM
-===========================
+
 
 Every webpage resides inside a browser window which can be considered as an object.
 
