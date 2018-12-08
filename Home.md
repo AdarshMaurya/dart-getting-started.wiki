@@ -2466,13 +2466,13 @@ hello 123
 ## Dart Programming - Interfaces
 
 
-An `interface` defines the syntax that any entity must adhere to. Interfaces define a set of methods available on an object. Dart does not have a syntax for declaring interfaces. Class declarations are themselves interfaces in Dart.
+> An `interface` defines the syntax that any entity must adhere to. Interfaces define a set of methods available on an object. Dart does not have a syntax for declaring interfaces. ***Class declarations are themselves interfaces in Dart.***
 
 `Classes` should use the implements keyword to be able to use an interface. It is mandatory for the implementing class to provide a concrete implementation of all the functions of the implemented interface. In other words, a class must redefine every function in the interface it wishes to implement.
 
 ### Syntax: Implementing an Interface
 
-class identifier implements interface_name
+`class identifier implements interface_name`
 
 ### Example
 
@@ -2505,7 +2505,7 @@ __________Printing to Console__________
 
 A class can implement multiple interfaces. The interfaces are separated by a comma. The `syntax` for the same is given below −
 
-class identifier implements interface-1,interface_2,interface_4…….
+`class identifier implements interface-1,interface_2,interface_4…….`
 
 The following `example` shows how you can implement multiple interfaces in Dart −
 
@@ -2591,7 +2591,7 @@ To create an instance of the class, use the `new` keyword followed by the class 
 
 ### Syntax
 
-var object_name = new class_name(\[ arguments \])
+`var object_name = new class_name([ arguments ])`
 
 *   The `new` keyword is responsible for instantiation.
     
@@ -2608,10 +2608,10 @@ var obj = new Car("Engine 1")
 A class’s attributes and functions can be accessed through the object. Use the ‘.’ dot notation (called as the `period`) to access the data members of a class.
 
 //accessing an attribute 
-obj.field_name  
+`obj.field_name`
 
 //accessing a function 
-obj.function_name()
+`obj.function_name()`
 
 ### Example
 
@@ -2674,7 +2674,7 @@ Dart provides `named constructors` to enable a class define `multiple constructo
 
 ### Syntax : Defining the constructor
 
-Class_name.constructor_name(param_list)
+`Class_name.constructor_name(param_list)`
 
 ### Example
 
@@ -2798,7 +2798,7 @@ A class inherits from another class using the ‘extends’ keyword. `Child clas
 
 ### Syntax
 
-class child_class_name extends parent_class_name 
+`class child_class_name extends parent_class_name` 
 
 `Note` − Dart doesn’t support multiple inheritance.
 
@@ -3053,7 +3053,7 @@ It should produce the following `output` −
 ## Dart Programming - Collection
 
 
-Dart, unlike other programming languages, doesn’t support arrays. Dart collections can be used to replicate data structures like an array. The `dart:core library and other classes enable Collection support in Dart scripts.
+Dart, unlike other programming languages, ***doesn’t support arrays***. Dart collections can be used to replicate data structures like an array. The `dart:core library and other classes enable Collection support in Dart scripts.
 
 Dart collections can be basically classified as −
 
@@ -3061,18 +3061,305 @@ Dart collections can be basically classified as −
 
 Dart collection & Description
 
-1 A List is simply an ordered group of objects. The ``dart:core` library provides the List class that enables creation and manipulation of lists.
+1 A List is simply an ordered group of objects. The `dart:core` library provides the List class that enables creation and manipulation of lists.
 
 *   `Fixed Length List` − The list’s length cannot change at run-time.
     
 *   `Growable List` − The list’s length can change at run-time.
     
+```dart
+void main() { 
+   List logTypes = new List(); 
+   logTypes.add("WARNING"); 
+   logTypes.add("ERROR"); 
+   logTypes.add("INFO");  
+   
+   // iterating across list 
+   for(String type in logTypes){ 
+      print(type); 
+   } 
+   
+   // printing size of the list 
+   print(logTypes.length); 
+   logTypes.remove("WARNING"); 
+   
+   print("size after removing."); 
+   print(logTypes.length); 
+}
+```
+The output of the above code is as given below −
+```
+WARNING 
+ERROR 
+INFO 
+3 
+size after removing. 
+2
+```
+2 Set represents a collection of objects in which each object can occur only once. The `dart:core` library provides the Set class to implement the same.
 
-2 Set represents a collection of objects in which each object can occur only once. The `dart:core library provides the Set class to implement the same.
+Syntax:
+`Identifier = new Set()` or `Identifier = new Set.from(Iterable)`
+
+```dart
+void main() { 
+   Set numberSet = new  Set(); 
+   numberSet.add(100); 
+   numberSet.add(20); 
+   numberSet.add(5); 
+   numberSet.add(60); 
+   numberSet.add(70);
+   print("Default implementation :${numberSet.runtimeType}");  
+   
+   // all elements are retrieved in the order in which they are inserted 
+   for(var no in numberSet) { 
+      print(no); 
+   } 
+}
+```
+It should produce the following output −
+```
+100 
+20 
+5 
+60 
+70
+```
+Illustration: Set.from()
+```dart
+void main() { 
+   Set numberSet = new Set.from([12,13,14]); 
+   print("Default implementation :${numberSet.runtimeType}");  
+   // all elements are retrieved in the order in which they are inserted 
+   for(var no in numberSet) { 
+      print(no); 
+   } 
+}
+```
+It should produce the following output −
+```
+12 
+13 
+14
+```
+### HashSet
+A HashSet is an unordered hash-table based Set implementation. The syntax for the same is − `Identifier = new HashSet()`
+```dart
+import 'dart:collection'; 
+void main() { 
+   Set numberSet = new  HashSet(); 
+   numberSet.add(100); 
+   numberSet.add(20); 
+   numberSet.add(5); 
+   numberSet.add(60); 
+   numberSet.add(70); 
+   print("Default implementation :${numberSet.runtimeType}"); 
+   for(var no in numberSet){ 
+      print(no); 
+   }
+} 
+```
+It should produce the following output −
+```
+60 
+20 
+100 
+5 
+70
+```
+***Adding Multiple Values to a HashSet***
+The `addAll()` function allows adding multiple values to the HashSet. The following example illustrates the same −
+
+Example:
+```dart
+import 'dart:collection'; 
+void main() { 
+   Set numberSet = new  HashSet(); 
+   numberSet.addAll([100,200,300]); 
+   print("Default implementation :${numberSet.runtimeType}"); 
+   for(var no in numberSet){ 
+      print(no); 
+   } 
+}
+```
+It should produce the following output −
+```
+Default implementation :_HashSet 
+200 
+300 
+100 
+```
+***Removing Values from a HashSet***
+The `remove()` function removes the value passed to it. The `clear()` function removes all the entries from the HashSet.
+```dart
+import 'dart:collection'; 
+void main() { 
+   Set numberSet = new  HashSet(); 
+   numberSet.addAll([100,200,300]); 
+   print("Printing hashet.. ${numberSet}");  
+   numberSet.remove(100); 
+   print("Printing hashet.. ${numberSet}");  
+   numberSet.clear(); 
+   print("Printing hashet.. ${numberSet}"); 
+} 
+```
+It should produce the following output −
+```
+Printing hashet.. {200, 300, 100} 
+Printing hashet.. {200, 300} 
+Printing hashet.. {}
+```
 
 3 The Map object is a simple key/value pair. Keys and values in a map may be of any type. A Map is a dynamic collection. In other words, Maps can grow and shrink at runtime. The Map class in the `dart:core library provides support for the same.
 
+```dart
+void main() { 
+  var details = new Map(); 
+  details['Usrname']='admin'; 
+  details['Password']='admin@123'; 
+  print(details); 
+}   
+```
+It should produce the following output −
+```
+{Usrname: admin, Password: admin@123} 
+```
+
+### HashMap
+A HashMap is a hash table based implementation of Map. When you iterate through a HashMap's keys or values, you cannot expect a certain order. The syntax for the same is as given below −
+`Identifier= new HashMap()`
+```dart
+import 'dart:collection'; 
+main() { 
+   var accounts = new HashMap(); 
+   accounts['dept']='HR'; 
+   accounts['name']='Tom'; 
+   accounts['email']='tom@xyz.com'; 
+   print('Map after adding  entries :${accounts}'); 
+}
+```
+It should produce the following output −
+```
+Map after adding entries :{email: tom@xyz.com, dept: HR, name: Tom}
+***Adding Multiple Values to a HashMap***
+The HashMap class inherits the `addAll()` function from the Map class. This function enables adding multiple values all at once.
+```dart
+import 'dart:collection'; 
+main() { 
+   var accounts = new HashMap(); 
+   accounts.addAll({'dept':'HR','email':'tom@xyz.com'}); 
+   print('Map after adding  entries :${accounts}'); 
+}
+```
+It should produce the following output −
+```Map after adding  entries :{email: tom@xyz.com, dept: HR}```
+***Removing Values from a HashMap***
+The `remove()` and the `clear()` functions are used to remove entries from the HashMap. The `remove()` function is passed a key that represents the entry to be removed. The `clear()` function is used to remove all the entries from the Map.
+Example
+```dart
+import 'dart:collection'; 
+main() { 
+   var accounts = new HashMap(); 
+   accounts['dept'] = 'HR'; 
+   accounts['name'] = 'Tom'; 
+   accounts['email'] = 'tom@xyz.com'; 
+   print('Map after adding  entries :${accounts}');
+   accounts.remove('dept'); 
+   print('Map after removing  entry :${accounts}');  
+   accounts.clear(); 
+   print('Map after clearing entries :${accounts}'); 
+}
+```
+It should produce the following output −
+```
+Map after adding  entries :{email: tom@xyz.com, dept: HR, name: Tom} 
+Map after removing  entry :{email: tom@xyz.com, name: Tom} 
+Map after clearing entries :{}
+```
 4 A Queue is a collection that can be manipulated at both ends. Queues are useful when you want to build a first-in, first-out collection. Simply put, a queue inserts data from one end and deletes from another end. The values are removed / read in the order of their insertion.
+
+```dart
+import 'dart:collection'; 
+void main() { 
+   Queue queue = new Queue(); 
+   print("Default implementation ${queue.runtimeType}"); 
+   queue.add(10); 
+   queue.add(20); 
+   queue.add(30); 
+   queue.add(40); 
+   
+   for(var no in queue){ 
+      print(no); 
+   } 
+} 
+```
+It should produce the following output −
+```
+Default implementation ListQueue
+10 
+20 
+30 
+40 
+```
+***Adding Multiple Values to a Queue***
+The addAll() function enables adding multiple values to a queue, all at once. This function takes an iterable list of values.
+Example
+```dart
+import 'dart:collection'; 
+void main() { 
+   Queue queue = new Queue(); 
+   print("Default implementation ${queue.runtimeType}"); 
+   queue.addAll([10,12,13,14]); 
+   for(var no in queue){ 
+      print(no); 
+   } 
+}
+```
+It should produce the following output −
+```
+Default implementation ListQueue 
+10 
+12 
+13 
+14
+```
+***Adding Value at the Beginning and End of a Queue***
+The `addFirst()` method adds the specified value to the beginning of the queue. This function is passed an object that represents the value to be added. The `addLast()` function adds the specified object to the end of the queue.
+
+Example: `addFirst()`
+The following example shows how you can add a value at the beginning of a Queue using the `addFirst()` method −
+```dart
+import 'dart:collection'; 
+void main() { 
+   Queue numQ = new Queue(); 
+   numQ.addAll([100,200,300]); 
+   print("Printing Q.. ${numQ}");
+   numQ.addFirst(400); 
+   print("Printing Q.. ${numQ}"); 
+}
+```
+It should produce the following output −
+```
+Printing Q.. {100, 200, 300} 
+Printing Q.. {400, 100, 200, 300}
+```
+Example : `addLast()`
+The following example shows how you can add a value at the beginning of a Queue using the `addLast()` method −
+```dart
+import 'dart:collection'; 
+void main() { 
+   Queue numQ = new Queue(); 
+   numQ.addAll([100,200,300]); 
+   print("Printing Q.. ${numQ}");  
+   numQ.addLast(400); 
+   print("Printing Q.. ${numQ}"); 
+} 
+```
+It should produce the following output −
+```
+Printing Q.. {100, 200, 300} 
+Printing Q.. {100, 200, 300, 400} 
+```
 
 ### Iterating Collections
 ---------------------
@@ -3106,16 +3393,15 @@ This program should produce the following `output` −
 ```
 ## Dart Programming - Generics
 
-
 Dart is an `optionally typed language`. Collections in Dart are heterogeneous by default. In other words, a single Dart collection can host values of various types. However, a Dart collection can be made to hold homogenous values. The concept of Generics can be used to achieve the same.
 
-The use of Generics enforces a restriction on the data type of the values that can be contained by the collection. Such collections are termed as type-safe collections. Type safety is a programming feature which ensures that a memory block can only contain data of a specific data type.
+The use of Generics enforces a restriction on the data type of the values that can be contained by the collection. Such collections are termed as `type-safe` collections. Type safety is a programming feature which ensures that a memory block can only contain data of a specific data type.
 
-All Dart collections support type-safety implementation via generics. A pair of angular brackets containing the data type is used to declare a type-safe collection. The syntax for declaring a type-safe collection is as given below.
+All Dart collections support `type-safety` implementation via generics. ***A pair of angular brackets containing the data type is used to declare a type-safe collection.*** The syntax for declaring a type-safe collection is as given below.
 
 ### Syntax
 
-Collection_name <data_type> identifier= new Collection_name<data_type> 
+`Collection_name <data_type> identifier= new Collection_name<data_type>`
 
 The type-safe implementations of List, Map, Set and Queue is given below. This feature is also supported by all implementations of the above-mentioned collection types.
 
@@ -3248,8 +3534,9 @@ Map :{name: Tom, Id: E1001}
 
 ## Dart Programming - Packages
 
+A package is a mechanism to encapsulate a group of programming units. Applications might at times need integration of some third-party libraries or plugins. Every language has a mechanism for managing external packages like Maven or Gradle for Java, Nuget for .NET, npm for Node.js, etc. 
 
-A package is a mechanism to encapsulate a group of programming units. Applications might at times need integration of some third-party libraries or plugins. Every language has a mechanism for managing external packages like Maven or Gradle for Java, Nuget for .NET, npm for Node.js, etc. The package manager for Dart is `pub`.
+The package manager for Dart is `pub`.
 
 Pub helps to install packages in the repository. The repository of packages hosted can be found at [https://pub.dartlang.org/.](https://pub.dartlang.org/)
 
@@ -3258,36 +3545,27 @@ The `package metadata` is defined in a file, `pubsec.yaml`. YAML is the acronym 
 Every Dart application has a `pubspec.yaml` file which contains the application dependencies to other libraries and metadata of applications like application name, author, version, and description.
 
 The contents of a `pubspec.yaml` file should look something like this −
-
+```yaml
 name: 'vector_victor' 
 version: 0.0.1 
 description: An absolute bare-bones web app. 
 ... 
 dependencies: browser: '>=0.10.0 <0.11.0' 
+```
 
 The important `pub commands` are as follows −
 
-
-
 Command & Description
 
-1 `‘pub get’`
+1 `‘pub get’`-  Helps to get all packages your application is depending on.
 
-Helps to get all packages your application is depending on.
+2 `‘pub upgrade’`- Upgrades all your dependencies to a newer version.
 
-2 `‘pub upgrade’`
+3 `‘pub build’` - This s used for building your web application and it will create a build folder , with all related scripts in it.
 
-Upgrades all your dependencies to a newer version.
+4 `‘pub help’` - This will give you help for all different pub commands.
 
-3 `‘pub build’`
-
-This s used for building your web application and it will create a build folder , with all related scripts in it.
-
-4 `‘pub help’`
-
-This will give you help for all different pub commands.
-
-If you are using an IDE like WebStorm, then you can right-click on the pubspec.yaml to get all the commands directly −
+If you are using an IDE like WebStorm, then you can right-click on the pubspec.yaml to get all the commands directly.
 
 ### Installing a Package
 --------------------
@@ -3308,17 +3586,27 @@ xml:
 ```
 Right-click on the `pubsec.yaml` and get dependencies. This will internally fire the `pub get command` as shown below.
 
+```console
+Resolving dependencies...
++ petitparser 1.5.1 (1.5.4 available)
++ xml 2.4.3 (2.4.4 available)
+Downloading xml 2.4.3...
+Downloading petitparser 1.5.3...
+Changed 2 dependencies!
+Process finished with exit code 0
+```
+
 The downloaded packages and its dependent packages can be verified under the packages folder.
 
-Since installation is completed now, we need to refer the ``dart` xml` in the project. The syntax is as follows −
+Since installation is completed now, we need to refer the `dart` xml` in the project. The syntax is as follows −
 
-import 'package:xml/xml.dart' as xml;
+`import 'package:xml/xml.dart' as xml;`
 
 ### Read XML String
 
 To read XML string and verify the input, Dart XML uses a `parse()` method. The syntax is as follows −
 
-xml.parse(String input):
+`xml.parse(String input):`
 
 ### Example : Parsing XML String Input
 
@@ -3363,38 +3651,23 @@ xml
 ```
 ## Dart Programming - Exceptions
 
-
 An exception (or exceptional event) is a problem that arises during the execution of a program. When an Exception occurs the normal flow of the program is disrupted and the program/Application terminates abnormally.
 
 Built-in Dart exceptions include −
 
-
-
 Exceptions & Description
 
-1 `DeferredLoadException`
+1 `DeferredLoadException` - Thrown when a deferred library fails to load.
 
-Thrown when a deferred library fails to load.
+2 `FormatException` - Exception thrown when a string or some other data does not have an expected format and cannot be parsed or processed.
 
-2 `FormatException`
+3 `IntegerDivisionByZeroException`- Thrown when a number is divided by zero.
 
-Exception thrown when a string or some other data does not have an expected format and cannot be parsed or processed.
+4 `IOException`- Base class for all Inupt-Output related exceptions.
 
-3 `IntegerDivisionByZeroException`
+5 `IsolateSpawnException`- Thrown when an isolate cannot be created.
 
-Thrown when a number is divided by zero.
-
-4 `IOException`
-
-Base class for all Inupt-Output related exceptions.
-
-5 `IsolateSpawnException`
-
-Thrown when an isolate cannot be created.
-
-6 `Timeout`
-
-Thrown when a scheduled timeout happens while waiting for an async result.
+6 `Timeout`- Thrown when a scheduled timeout happens while waiting for an async result.
 
 Every exception in Dart is a subtype of the pre-defined class `Exception`. Exceptions must be handled to prevent the application from terminating abruptly.
 
@@ -3645,7 +3918,7 @@ void main() {
    print(c); 
 }
 ```
-To `add a breakpoint`, click on the left margin to. In the figure given below, line number 7 has a break point.
+To `add a breakpoint`, click on the left margin to.
 
 `Run the program in debug mode`. In the project explorer right click on the `dart` program in our case TestString.dart.
 
@@ -3667,28 +3940,27 @@ After running in debug mode, the program gives the following `output` −
 ```
 ## Dart Programming - Typedef
 
-
 A `typedef`, or a function-type alias, helps to define pointers to executable code within memory. Simply put, a `typedef` can be used as a pointer that references a function.
 
 Given below are the steps to implement `typedefs` in a Dart program.
 
-`Step 1: Defining a typedef`
+***Step 1: Defining a typedef***
 
 A `typedef` can be used to specify a function signature that we want specific functions to match. A function signature is defined by a function’s parameters (including their types). The return type is not a part of the function signature. Its syntax is as follows.
 
-typedef function_name(parameters)
+`typedef function_name(parameters)`
 
-`Step 2: Assigning a Function to a typedef Variable`
+***Step 2: Assigning a Function to a typedef Variable***
 
 A variable of `typedef` can point to any function having the same signature as `typedef`. You can use the following signature to assign a function to a `typedef` variable.
 
-type_def  var_name = function_name
+`type_def  var_name = function_name`
 
-`Step 3: Invoking a Function`
+***Step 3: Invoking a Function***
 
 The `typedef` variable can be used to invoke functions. Here is how you can invoke a function −
 
-var_name(parameters) 
+`var_name(parameters)` 
 
 ### Example
 -------
@@ -3697,7 +3969,7 @@ Let’s now take an example to understand more on `typedef` in Dart.
 
 At first, let us define a `typedef`. Here we are defining a function signature. The function will take two input parameters of the type `integer`. Return type is not a part of the function signature.
 
-typedef ManyOperation(int firstNo , int secondNo); //function signature
+`typedef ManyOperation(int firstNo , int secondNo); //function signature`
 
 Next, let us define the functions. Define some functions with the same function signature as that of the `ManyOperation typedef`.
 ```dart
@@ -3808,7 +4080,7 @@ A library in a programming language represents a collection of routines (set of 
 
 Importing makes the components in a library available to the caller code. The import keyword is used to achieve the same. A `dart` file can have multiple import statements.
 
-Built in Dart library URIs use the `dart: scheme to refer to a library. Other libraries can use a file system path or the package: scheme to specify its URI. Libraries provided by a package manager such as the pub tool uses the _package: scheme_.
+Built in Dart library URIs use the `dart: scheme` to refer to a library. Other libraries can use a file system path or the `package: scheme` to specify its URI. Libraries provided by a package manager such as the pub tool uses the _package: scheme_.
 
 The syntax for importing a library in Dart is given below −
 ```
@@ -3823,8 +4095,8 @@ If you want to use only part of a library, you can selectively import the librar
 ```
 import 'package: lib1/lib1.dart' show foo, bar;  
 // Import only foo and bar. 
-```
-```
+
+
 import 'package: mylib/mylib.dart' hide foo;  
 // Import all names except foo
 ```
@@ -3837,23 +4109,23 @@ Some commonly used libraries are given below −
 
 1 `dart:io`
 
-File, socket, HTTP, and other I/O support for server applications. This library does not work in browser-based applications. This library is imported by default.
+> File, socket, HTTP, and other I/O support for server applications. This library does not work in browser-based applications. This library is imported by default.
 
 2 `dart:core`
 
-Built-in types, collections, and other core functionality for every Dart program. This library is automatically imported.
+> Built-in types, collections, and other core functionality for every Dart program. This library is automatically imported.
 
 3 `dart: math`
 
-Mathematical constants and functions, plus a random number generator.
+> Mathematical constants and functions, plus a random number generator.
 
 4 `dart: convert`
 
-Encoders and decoders for converting between different data representations, including JSON and UTF-8.
+> Encoders and decoders for converting between different data representations, including JSON and UTF-8.
 
 5 `dart: typed_data`
 
-Lists that efficiently handle fixed sized data (for example, unsigned 8 byte integers).
+> Lists that efficiently handle fixed sized data (for example, unsigned 8 byte integers).
 
 ### Example : Importing and using a Library
 
@@ -3899,15 +4171,8 @@ void main() {
 ```
 The above code will result in an error.
 ```
-Unhandled exception: 
-No top-level method 'web._log' declared.  
-NoSuchMethodError: method not found: 'web._log' 
-Receiver: top-level 
-Arguments: \[...\] 
-#0 NoSuchMethodError._throwNew (`dart:core-patch/errors_patch.dart:184) 
-#1 main (file:///C:/Users/Administrator/WebstormProjects/untitled/Assertion.dart:6:3) 
-#2 _startIsolate.<anonymous closure> (`dart:isolate-patch/isolate_patch.dart:261) 
-#3 _RawReceivePortImpl._handleMessage (`dart:isolate-patch/isolate_patch.dart:148)
+common-syntax.dart:53:3: Error: Method not found: 'log'.
+  web.log("hello from webloggerlib");
 ```
 ### Creating Custom Libraries
 -------------------------
@@ -4046,19 +4311,20 @@ The `readLineSync()` is a synchronous method. This means that the execution of a
 The `stdin.readLineSync` waits for input. It stops in its tracks and does not execute any further until it receives the user’s input.
 
 The above example will result in the following `output` −
-```
+```console
 Enter your name :     
-Tom                   
-
+Adarsh                   
+```
 // reads user input  
-Hello Mr. Tom 
+```console
+Hello Mr. Adarsh 
 End of main
 ```
 In computing, we say something is `synchronous` when it waits for an event to happen before continuing. A disadvantage in this approach is that if a part of the code takes too long to execute, the subsequent blocks, though unrelated, will be blocked from executing. Consider a webserver that must respond to multiple requests for a resource.
 
 A synchronous execution model will block every other user’s request till it finishes processing the current request. In such a case, like that of a web server, every request must be independent of the others. This means, the webserver should not wait for the current request to finish executing before it responds to request from other users.
 
-Simply put, it should accept requests from new users before necessarily completing the requests of previous users. This is termed as asynchronous. Asynchronous programming basically means no waiting or non-blocking programming model. The ``dart:async` package facilitates implementing asynchronous programming blocks in a Dart script.
+Simply put, it should accept requests from new users before necessarily completing the requests of previous users. This is termed as asynchronous. Asynchronous programming basically means no waiting or non-blocking programming model. The `dart:async` package facilitates implementing asynchronous programming blocks in a Dart script.
 
 ### Example
 
@@ -4182,24 +4448,93 @@ The Dart `external library` named "test" provides a standard way of writing and 
 
 Dart unit testing involves the following steps −
 
-`Step 1: Installing the "test" package`
+***Step 1:*** `Installing the "test" package`
 
 To installing third-party packages in the current project, you will require the `pubspec.yaml` file. To install `test packages`, first make the following entry in the `pubspec.yaml` file −
+```yaml
+name: dart_getting_started
+description: A simple tutorial for beginners
 
 dependencies: 
-test:
+  test:^1.5.1+1
+```
+```console
+Adarsh:dart-getting-started adarshmaurya$ pub get
+Resolving dependencies... (15.7s)
++ analyzer 0.34.0
++ args 1.5.1
++ async 2.0.8
++ boolean_selector 1.0.4
++ charcode 1.1.2
++ collection 1.14.11
++ convert 2.0.2
++ crypto 2.0.6
++ csslib 0.14.6
++ front_end 0.1.7
++ glob 1.1.7
++ html 0.13.3+3
++ http 0.12.0
++ http_multi_server 2.0.5
++ http_parser 3.1.3
++ io 0.3.3
++ js 0.6.1+1
++ json_rpc_2 2.0.9
++ kernel 0.3.7
++ logging 0.11.3+2
++ matcher 0.12.3+1 (0.12.4 available)
++ meta 1.1.6
++ mime 0.9.6+2
++ multi_server_socket 1.0.2
++ node_preamble 1.4.4
++ package_config 1.0.5
++ package_resolver 1.0.6
++ path 1.6.2
++ plugin 0.2.0+3
++ pool 1.3.6
++ pub_semver 1.4.2
++ shelf 0.7.3+3
++ shelf_packages_handler 1.0.4
++ shelf_static 0.2.8
++ shelf_web_socket 0.2.2+4
++ source_map_stack_trace 1.1.5
++ source_maps 0.10.8
++ source_span 1.4.1
++ stack_trace 1.9.3
++ stream_channel 1.6.8
++ string_scanner 1.0.4
++ term_glyph 1.0.1
++ test 1.5.1+1
++ test_api 0.2.1
++ test_core 0.2.0+1
++ typed_data 1.1.6
++ utf 0.9.0+5
++ vm_service_client 0.2.6
++ watcher 0.9.7+10
++ web_socket_channel 1.0.9
++ yaml 2.1.15
+Changed 51 dependencies!
+Precompiling executables... (9.3s)
+Precompiled test:test.
+Adarsh:dart-getting-started adarshmaurya$ 
 
+```
 After making the entry, right-click the `pubspec.yaml` file and get dependencies. It will install the `"test"` package. Given below is a screenshot for the same in the `WebStorm` Editor.
+```
+New >
+Pub: Get Dependencies
+Pub: Upgrade Dependencies
+Pub: Build...
+```
 
 Packages can be installed from the `command line` too. Type the following in the terminal −
 
-pub get
+`pub get`
 
-`Step 2: Importing the "test" package`
+***Step 2:*** `Importing the "test" package`
 
 import "package:test/test.dart";
 
-`Step 3 Writing Tests`
+***Step 3:*** `Writing Tests`
 
 Tests are specified using the top-level function `test()`, while `test assertions` are made using the `expect()` function. For using these methods, they should be installed as a `pub` dependency.
 
@@ -4351,6 +4686,19 @@ A `Document object` represents the HTML document that is displayed in that windo
 
 The way a document content is accessed and modified is called the `Document Object Model`, or `DOM`. The Objects are organized in a hierarchy. This hierarchical structure applies to the organization of objects in a Web document.
 
+```
+
+                        Window
+                         |
+           ------------------------------
+          |              |               |
+       History       Document          Location
+                         |
+                       Form
+                         |
+                       FormControlElements
+```
+
 *   `Window` − Top of the hierarchy. It is the outmost element of the object hierarchy.
     
 *   `Document` − Each HTML document that gets loaded into a window becomes a document object. The document contains the contents of the page.
@@ -4362,7 +4710,7 @@ The way a document content is accessed and modified is called the `Document Obje
 
 Here is a simple hierarchy of a few important DOM objects −
 
-Dart provides the ``dart:html` library to manipulate objects and elements in the DOM. Console-based applications cannot use the ``dart:html` library. To use the HTML library in the web applications, import ``dart:html` −
+Dart provides the `dart:html` library to manipulate objects and elements in the DOM. Console-based applications cannot use the `dart:html` library. To use the HTML library in the web applications, import `dart:html` −
 
 `import 'dart:html';`
 
